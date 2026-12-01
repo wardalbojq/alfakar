@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكنو زون | TechnoZone - أقوى متجر للإلكترونيات والألعاب والهواتف الذكية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#06080d',
+                        cardBg: '#0f131f',
+                        cardHover: '#151b2b',
+                        neonCyan: '#00f2fe',
+                        neonPurple: '#a855f7',
+                        neonBlue: '#3b82f6',
+                        neonGold: '#f59e0b'
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 25px rgba(0, 242, 254, 0.25)',
+                        'neon-purple': '0 0 25px rgba(168, 85, 247, 0.28)',
+                        'neon-gold': '0 0 20px rgba(245, 158, 11, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #06080d;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #06080d; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        
+        .glass-nav {
+            background: rgba(6, 8, 13, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .glass-card {
+            background: rgba(15, 19, 31, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-cyber-bg {
+            background: 
+                radial-gradient(circle at 15% 40%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(0, 242, 254, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0b0f19 0%, #06080d 100%);
+        }
+        .text-gradient-cyber {
+            background: linear-gradient(to left, #00f2fe, #a855f7, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-cyan {
+            background: linear-gradient(to left, #00f2fe, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonPurple selection:text-white">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
+
+    <!-- ==================== TOP FLASH SALE BAR ==================== -->
+    <div class="bg-gradient-to-l from-indigo-950 via-purple-950 to-slate-950 border-b border-neonPurple/30 text-white py-2 px-4 text-xs sm:text-sm relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="bg-neonGold text-slate-950 font-black px-2 py-0.5 rounded text-[11px] animate-pulse">عرض اليوم 🔥</span>
+                <span class="font-bold text-slate-100">خصم <span class="text-neonCyan font-black">15%</span> على جميع الألعاب والمنصات! استخدم الكود:</span>
+                <button onclick="copyPromoCode('TECHNO15')" class="bg-slate-900/90 hover:bg-slate-800 border border-neonCyan/50 text-neonCyan font-mono font-black px-2.5 py-0.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer" title="اضغط لنسخ الكود">
+                    <span>TECHNO15</span>
+                    <i class="fa-regular fa-copy text-[11px]"></i>
+                </button>
+            </div>
+            
+            <!-- Live Countdown -->
+            <div class="flex items-center gap-2 text-xs font-bold">
+                <span class="text-slate-400 hidden sm:inline">ينتهي العرض خلال:</span>
+                <div class="flex items-center gap-1 font-mono" dir="ltr">
+                    <span id="cd-hours" class="bg-slate-900 border border-slate-700 text-neonGold px-2 py-0.5 rounded">08</span>:
+                    <span id="cd-minutes" class="bg-slate-900 border border-slate-700 text-neonGold px-2 py-0.5 rounded">45</span>:
+                    <span id="cd-seconds" class="bg-slate-900 border border-slate-700 text-neonCyan px-2 py-0.5 rounded">19</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3 sm:gap-5">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-neonPurple via-neonBlue to-neonCyan flex items-center justify-center shadow-neon-purple group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-bolt text-slate-950 text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-black tracking-tight text-white">تكنو <span class="text-gradient-cyber">زون</span></span>
+                        <span class="hidden sm:block text-[10px] tracking-widest uppercase text-slate-400 font-bold -mt-1">TECHNOZONE STORE</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-xl relative">
+                    <input 
+                        type="text" 
+                        id="search-input-desktop"
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن PS5 Pro، جتا 6، آيفون 16، إكسبوكس، شاشة OLED..." 
+                        class="w-full bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-400 rounded-2xl py-2.5 pr-11 pl-4 focus:outline-none focus:border-neonCyan focus:ring-1 focus:ring-neonCyan transition-all text-sm"
+                    >
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                </div>
+
+                <!-- Right Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Currency Switcher -->
+                    <button 
+                        onclick="toggleCurrency()" 
+                        title="تغيير العملة (دينار أردني / دولار أمريكي)"
+                        class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-neonGold text-xs font-extrabold text-slate-200 flex items-center gap-1.5 transition-all"
+                    >
+                        <i class="fa-solid fa-coins text-neonGold"></i>
+                        <span id="currency-label">JOD د.أ</span>
+                    </button>
+
+                    <!-- Compare Button -->
+                    <button 
+                        onclick="openCompareModal()" 
+                        title="مقارنة المنتجات"
+                        class="relative p-2.5 sm:p-3 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-neonPurple text-slate-200 hover:text-neonPurple transition-all"
+                    >
+                        <i class="fa-solid fa-code-compare text-base sm:text-lg"></i>
+                        <span id="compare-badge" class="absolute -top-2 -left-2 bg-neonPurple text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- Wishlist Button -->
+                    <button 
+                        onclick="toggleWishlistDrawer()" 
+                        title="قائمة المفضلة"
+                        class="relative p-2.5 sm:p-3 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-pink-500 text-slate-200 hover:text-pink-500 transition-all"
+                    >
+                        <i class="fa-solid fa-heart text-base sm:text-lg"></i>
+                        <span id="wishlist-badge" class="absolute -top-2 -left-2 bg-pink-600 text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- Shopping Cart Button -->
+                    <button 
+                        onclick="toggleCartDrawer()" 
+                        title="سلة التسوق"
+                        class="relative p-2.5 sm:p-3 rounded-xl bg-gradient-to-tr from-slate-900 to-slate-800 border border-neonCyan/40 hover:border-neonCyan text-white transition-all group shadow-neon-cyan"
+                    >
+                        <i class="fa-solid fa-cart-shopping text-base sm:text-lg text-neonCyan group-hover:scale-110 transition-transform"></i>
+                        <span id="cart-badge" class="absolute -top-2 -left-2 bg-gradient-to-r from-neonCyan to-neonBlue text-slate-950 text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-input-mobile"
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن جهاز، لعبة، هاتف، أو إكسسوار..." 
+                        class="w-full bg-slate-900 border border-slate-700/80 text-white placeholder-slate-400 rounded-xl py-2.5 pr-10 pl-4 focus:outline-none focus:border-neonCyan text-sm"
+                    >
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-cyber-bg border-b border-slate-800/70 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left/Right Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neonPurple/15 border border-neonPurple/40 text-neonPurple text-xs sm:text-sm font-extrabold">
+                        <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+                        متجر الجيل القادم • تشكيلة 2026 الحصرية
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        عالم الألعاب والتقنية بين يديك في <span class="text-gradient-cyber">تكنو زون</span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        اكتشف أقوى منصات <span class="text-white font-bold">PlayStation 5 Pro</span> و <span class="text-white font-bold">Xbox Series X</span>، أحدث إصدارات <span class="text-neonCyan font-bold">GTA VI</span>، وأحدث الهواتف الرائدة مع ضمان رسمي وتوصيل سريع لجميع محافظات الأردن.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#catalog-section" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-neonCyan to-neonBlue text-slate-950 font-black text-base hover:opacity-95 shadow-neon-cyan transition-all flex items-center gap-2">
+                            <span>استكشف المتجر (20 منتج)</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <button onclick="openProductModal(9)" class="px-6 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-neonGold/50 text-neonGold font-extrabold text-base transition-all flex items-center gap-2 shadow-neon-gold">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>GTA VI Collector's Edition</span>
+                        </button>
+                    </div>
+
+                    <!-- Store Features Strip -->
+                    <div class="grid grid-cols-3 gap-3 pt-6 border-t border-slate-800/80 max-w-xl mx-auto lg:mx-0">
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+                            <div class="w-9 h-9 rounded-xl bg-neonCyan/10 text-neonCyan flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <span>توصيل سريع خلال 24 ساعة</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+                            <div class="w-9 h-9 rounded-xl bg-neonPurple/10 text-neonPurple flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span>كفالة الوكيل المعتمدة</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+                            <div class="w-9 h-9 rounded-xl bg-neonGold/10 text-neonGold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <span>كاش أو فيزا أو CliQ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="relative glass-card border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl animate-float">
+                        <div class="absolute -top-3.5 left-5 bg-gradient-to-r from-neonGold to-orange-500 text-slate-950 text-xs font-black px-4 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire"></i> الأكثر مبيعاً هذا الأسبوع
+                        </div>
+                        
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 mb-5 relative group cursor-pointer" onclick="openProductModal(1)">
+                            <img 
+                                src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.src='https://placehold.co/800x600/0f131f/00f2fe?text=PlayStation+5+Pro'"
+                                alt="PlayStation 5 Pro" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 right-3 left-3 flex items-center justify-between">
+                                <span class="bg-slate-950/85 backdrop-blur px-3 py-1.5 rounded-xl text-xs font-bold text-neonCyan border border-neonCyan/30">
+                                    PlayStation 5 Pro 2TB
+                                </span>
+                                <span class="bg-neonPurple text-white px-3 py-1 rounded-xl text-xs font-black">
+                                    589.00 د.أ
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-black text-white">بلايستيشن 5 برو + تقنية PSSR</h3>
+                                <p class="text-xs text-slate-400">أداء رسومي خارق 4K 120Hz • سعة تخزين 2 تيرابايت</p>
+                            </div>
+                            <button onclick="addToCart(1)" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-neonCyan to-neonBlue text-slate-950 font-black text-xs sm:text-sm hover:opacity-90 transition shrink-0">
+                                + أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CATALOG SECTION ==================== -->
+    <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Section Title & Category Filter Pills -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">تصفح الأقسام والمنتجات</h2>
+                <p class="text-slate-400 text-sm mt-1">اختر القسم أو قارن المواصفات أو أضف لمفضلتك بسهولة</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-l from-neonCyan to-neonBlue text-slate-950 shadow-neon-cyan">
+                    <i class="fa-solid fa-border-all ml-1.5"></i> الكل (20)
+                </button>
+                <button onclick="filterCategory('playstation')" data-cat="playstation" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cardBg text-slate-300 hover:text-white border border-slate-800">
+                    <i class="fa-brands fa-playstation ml-1.5"></i> بلايستيشن
+                </button>
+                <button onclick="filterCategory('xbox')" data-cat="xbox" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cardBg text-slate-300 hover:text-white border border-slate-800">
+                    <i class="fa-brands fa-xbox ml-1.5"></i> إكسبوكس
+                </button>
+                <button onclick="filterCategory('games')" data-cat="games" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cardBg text-slate-300 hover:text-white border border-slate-800">
+                    <i class="fa-solid fa-compact-disc ml-1.5"></i> ألعاب الفيديو
+                </button>
+                <button onclick="filterCategory('smartphones')" data-cat="smartphones" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cardBg text-slate-300 hover:text-white border border-slate-800">
+                    <i class="fa-solid fa-mobile-screen-button ml-1.5"></i> هواتف ذكية
+                </button>
+                <button onclick="filterCategory('accessories')" data-cat="accessories" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cardBg text-slate-300 hover:text-white border border-slate-800">
+                    <i class="fa-solid fa-desktop ml-1.5"></i> شاشات وإكسسوارات
+                </button>
+            </div>
+        </div>
+
+        <!-- Toolbar: Count, Quick Compare Trigger & Sort -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-cardBg/60 border border-slate-800/80 p-3.5 rounded-2xl">
+            <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
+                <span id="results-count" class="font-bold">عرض 20 منتج</span>
+                <span class="text-slate-700">|</span>
+                <button onclick="openCompareModal()" class="text-neonPurple hover:underline font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>جدول المقارنة (<span id="toolbar-compare-count">0</span>/3)</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+                <label for="sort-select" class="text-slate-400">ترتيب:</label>
+                <select id="sort-select" onchange="handleSort(this.value)" class="bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-neonCyan">
+                    <option value="featured">الأكثر مبيعاً</option>
+                    <option value="price-asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                    <option value="rating">الأعلى تقييماً</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-20 bg-cardBg/50 rounded-3xl border border-slate-800">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">لا توجد منتجات مطابقة لبحثك</h3>
+            <p class="text-slate-400 text-sm mb-6">جرب البحث باسم آخر مثل "GTA" أو "PS5" أو "S25" أو "OLED"</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-neonCyan text-slate-950 font-extrabold text-sm">
+                إعادة ضبط الفلاتر
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-neonPurple to-neonCyan flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-slate-950 text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-black text-white">تكنو <span class="text-gradient-cyber">زون</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-md">
+                        المنصة الأولى لعشاق الألعاب والتقنية في الأردن. نوفر أحدث منصات الألعاب، الإصدارات الحصرية، الهواتف الذكية الرائدة، وشاشات القيمنق الاحترافية بأفضل الأسعار وكفالة رسمية.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-bold">VISA</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-bold">MasterCard</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-neonCyan/40 text-xs text-neonCyan font-bold">CliQ كليك</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-emerald-500/40 text-xs text-emerald-400 font-bold">الدفع عند الاستلام</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">أقسام المتجر</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button onclick="filterCategory('playstation'); scrollToCatalog()" class="hover:text-neonCyan transition">بلايستيشن وإكسسواراته</button></li>
+                        <li><button onclick="filterCategory('xbox'); scrollToCatalog()" class="hover:text-neonCyan transition">إكسبوكس وإكسسواراته</button></li>
+                        <li><button onclick="filterCategory('games'); scrollToCatalog()" class="hover:text-neonCyan transition">أحدث ألعاب الفيديو</button></li>
+                        <li><button onclick="filterCategory('smartphones'); scrollToCatalog()" class="hover:text-neonCyan transition">الهواتف الذكية الرائدة</button></li>
+                        <li><button onclick="filterCategory('accessories'); scrollToCatalog()" class="hover:text-neonCyan transition">شاشات وكراسي القيمنق</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-neonPurple"></i> عمّان - الدوار السابع، الأردن</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-neonCyan"></i> <span dir="ltr">+962 79 888 9999</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-neonGold"></i> support@technozone.jo</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-emerald-400"></i> يومياً 10 صباحاً - 12 منتصف الليل</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800/80 mt-8 pt-6 text-center text-xs text-slate-500">
+                © 2026 تكنو زون (TechnoZone). جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PRODUCT QUICK VIEW & GALLERY MODAL ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-cardBg border border-slate-700/80 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative my-auto">
+            <button onclick="closeProductModal()" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-red-500/20 text-slate-300 hover:text-red-400 border border-slate-700 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="product-modal-body" class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Dynamic Gallery & Details -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COMPARE PRODUCTS MODAL ==================== -->
+    <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-cardBg border border-slate-700 rounded-3xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-neonPurple/20 text-neonPurple flex items-center justify-center">
+                        <i class="fa-solid fa-code-compare text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-white">مقارنة المواصفات التقنية</h3>
+                        <p class="text-xs text-slate-400">يمكنك مقارنة حتى 3 منتجات جنباً إلى جنب</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCompare()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-400 text-xs font-bold transition">
+                        مسح الكل
+                    </button>
+                    <button onclick="closeCompareModal()" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="compare-table-container" class="overflow-x-auto">
+                <!-- Dynamic Comparison Table -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WISHLIST SLIDE-OVER DRAWER ==================== -->
+    <div id="wishlist-overlay" onclick="toggleWishlistDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
+    <aside id="wishlist-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-cardBg border-r border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-heart text-pink-500 text-xl"></i>
+                <h3 class="text-lg font-extrabold text-white">قائمة المفضلة</h3>
+                <span id="drawer-wishlist-count" class="bg-pink-500/20 text-pink-400 text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="toggleWishlistDrawer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Wishlist items injected here -->
+        </div>
+    </aside>
+
+    <!-- ==================== SHOPPING CART SLIDE-OVER DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCartDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-cardBg border-r border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-neonCyan text-xl"></i>
+                <h3 class="text-lg font-extrabold text-white">سلة التسوق</h3>
+                <span id="drawer-cart-count" class="bg-neonCyan/20 text-neonCyan text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="toggleCartDrawer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Cart items injected here -->
+        </div>
+
+        <!-- Promo Code & Totals Footer -->
+        <div id="cart-footer" class="p-5 border-t border-slate-800 bg-slate-900/95 space-y-4">
+            <!-- Promo Code Input -->
+            <div>
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="promo-input" 
+                        placeholder="أدخل كود الخصم (جرب TECHNO15)" 
+                        class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white uppercase focus:outline-none focus:border-neonCyan"
+                    >
+                    <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-neonPurple text-white font-bold text-xs transition">
+                        تطبيق
+                    </button>
+                </div>
+                <p id="promo-status" class="text-[11px] mt-1.5 hidden"></p>
+            </div>
+
+            <div class="space-y-1.5 text-xs sm:text-sm pt-2 border-t border-slate-800">
+                <div class="flex justify-between text-slate-400">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cart-subtotal" class="font-bold text-white">0.00 د.أ</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-emerald-400">
+                    <span>الخصم (<span id="discount-percent">15%</span>):</span>
+                    <span id="cart-discount" class="font-bold">-0.00 د.أ</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>التوصيل السريع:</span>
+                    <span class="text-emerald-400 font-bold">مجاني</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-white pt-2 border-t border-slate-800">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="cart-total" class="text-neonCyan text-lg">0.00 د.أ</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-neonCyan to-neonBlue text-slate-950 font-black text-base hover:opacity-95 shadow-neon-cyan transition-all flex items-center justify-center gap-2">
+                <span>متابعة إتمام الطلب</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MULTI-STEP CHECKOUT & INVOICE MODAL ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-cardBg border border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Step 1: Customer & Payment Form -->
+            <div id="checkout-step-form">
+                <div class="mb-6">
+                    <span class="text-xs font-extrabold text-neonCyan uppercase">إتمام الشراء الآمن</span>
+                    <h3 class="text-2xl font-black text-white mt-1">معلومات التوصيل والدفع</h3>
+                </div>
+
+                <form onsubmit="completeOrder(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الكامل *</label>
+                            <input type="text" id="chk-name" required placeholder="أحمد محمود" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonCyan">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف (واتساب) *</label>
+                            <input type="tel" id="chk-phone" required placeholder="079XXXXXXX" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white text-right focus:outline-none focus:border-neonCyan">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">المحافظة *</label>
+                            <select id="chk-city" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonCyan">
+                                <option value="عمّان">عمّان</option>
+                                <option value="إربد">إربد</option>
+                                <option value="الزرقاء">الزرقاء</option>
+                                <option value="العقبة">العقبة</option>
+                                <option value="عجلون">عجلون</option>
+                                <option value="السلط">السلط</option>
+                                <option value="مأدبا">مأدبا</option>
+                                <option value="جرش">جرش</option>
+                                <option value="الكرك">الكرك</option>
+                                <option value="معان">معان</option>
+                                <option value="الطفيلة">الطفيلة</option>
+                                <option value="المفرق">المفرق</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">العنوان التفصيلي *</label>
+                            <input type="text" id="chk-address" required placeholder="الحي، الشارع، رقم البناية" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonCyan">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-2">طريقة الدفع المفضلة *</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="الدفع عند الاستلام" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 text-center transition">
+                                    <i class="fa-solid fa-hand-holding-dollar text-emerald-400 text-lg mb-1"></i>
+                                    <div class="text-[11px] font-bold text-white">عند الاستلام</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="CliQ كليك" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 peer-checked:border-neonCyan peer-checked:bg-neonCyan/10 text-center transition">
+                                    <i class="fa-solid fa-bolt text-neonCyan text-lg mb-1"></i>
+                                    <div class="text-[11px] font-bold text-white">CliQ كليك</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="بطاقة ائتمان" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 peer-checked:border-neonPurple peer-checked:bg-neonPurple/10 text-center transition">
+                                    <i class="fa-solid fa-credit-card text-neonPurple text-lg mb-1"></i>
+                                    <div class="text-[11px] font-bold text-white">بطاقة بنكية</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400 font-bold">المبلغ الإجمالي المستحق:</span>
+                        <span id="chk-final-amount" class="text-xl font-black text-neonCyan">0.00 د.أ</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-neonPurple via-neonBlue to-neonCyan text-slate-950 font-black text-base hover:opacity-95 shadow-neon-purple transition">
+                        تأكيد الطلب وإصدار الفاتورة
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Electronic Invoice & Order Tracking -->
+            <div id="checkout-step-invoice" class="hidden space-y-5">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center mx-auto text-3xl mb-3">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white">تم تأكيد طلبك بنجاح!</h3>
+                    <p class="text-xs text-slate-400 mt-1">فاتورة إلكترونية رسمية من متجر تكنو زون</p>
+                </div>
+
+                <!-- Live Order Status Tracker -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+                    <div class="flex items-center justify-between text-xs font-bold mb-3">
+                        <span class="text-neonCyan">حالة الطلب: قيد التجهيز والشحن</span>
+                        <span id="inv-order-id" class="font-mono text-neonGold">#TZ-90421</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                        <div class="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold">
+                            <i class="fa-solid fa-clipboard-check block text-sm mb-1"></i> تم الاستلام
+                        </div>
+                        <div class="p-2 rounded-xl bg-neonCyan/15 border border-neonCyan/40 text-neonCyan font-bold animate-pulse">
+                            <i class="fa-solid fa-box-open block text-sm mb-1"></i> قيد التجهيز
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-500">
+                            <i class="fa-solid fa-truck-fast block text-sm mb-1"></i> في الطريق إليك
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Summary -->
+                <div id="invoice-details-box" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs space-y-2 text-slate-300">
+                    <!-- Dynamic Invoice Details -->
+                </div>
+
+                <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+                    متابعة التسوق في المتجر
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // --- Helper: Dynamic High-Res Game Cover Art Fallback Generator (SVG Data URI) ---
+        function createGamePosterSVG(title, subtitle, c1, c2, badgeText = 'PS5 / XBOX') {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0.75"/>
+                    </radialGradient>
+                </defs>
+                <rect width="800" height="600" fill="url(#bg)"/>
+                <rect width="800" height="600" fill="url(#glow)"/>
+                <rect x="0" y="0" width="800" height="44" fill="#06080d" fill-opacity="0.88"/>
+                <text x="400" y="29" fill="#00f2fe" font-family="Arial, sans-serif" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="4">${badgeText}</text>
+                <circle cx="400" cy="275" r="145" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+                <text x="400" y="285" fill="#ffffff" font-family="Arial, sans-serif" font-size="52" font-weight="900" text-anchor="middle">${title}</text>
+                <text x="400" y="335" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="2">${subtitle}</text>
+                <rect x="270" y="480" width="260" height="42" rx="21" fill="#06080d" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.25"/>
+                <text x="400" y="507" fill="#f8fafc" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">OFFICIAL EDITION • 4K HDR</text>
+            </svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        // --- 1. Rich Product Catalog (20 Real-Image & Official Game Cover Products) ---
+        const products = [
+            // --- PlayStation ---
+            {
+                id: 1,
+                name: "جهاز بلايستيشن 5 برو (PlayStation 5 Pro 2TB)",
+                enName: "Sony PlayStation 5 Pro PS5 Console",
+                category: "playstation",
+                categoryLabel: "بلايستيشن",
+                priceJOD: 589.00,
+                oldPriceJOD: 635.00,
+                rating: 4.9,
+                reviews: 312,
+                badge: "الأكثر مبيعاً 🔥",
+                badgeClass: "from-neonCyan to-blue-600 text-slate-950",
+                images: [
+                    "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("PS5 PRO", "2TB ULTRA EDITION", "#0f172a", "#1d4ed8", "PLAYSTATION 5"),
+                variants: ["نسخة الشرق الأوسط 2TB", "حزمة مع ذراع إضافية"],
+                description: "أقوى منصة ألعاب من سوني بتقنية PSSR لرفع الدقة بالذكاء الاصطناعي، تتبع أشعة متقدم، وسعة تخزين داخلية 2 تيرابايت.",
+                specs: {
+                    "المعالج الرسومي": "RDNA مطور بزيادة أداء 45%",
+                    "السعة التخزينية": "2TB SSD فائق السرعة",
+                    "الدقة والإطارات": "4K 120Hz / دعم 8K",
+                    "الضمان": "سنة كاملة من الوكيل الرسمي"
+                }
+            },
+            {
+                id: 2,
+                name: "يد تحكم بلايستيشن الاحترافية DualSense Edge",
+                enName: "Sony DualSense Edge Wireless Controller PS5",
+                category: "playstation",
+                categoryLabel: "بلايستيشن",
+                priceJOD: 159.00,
+                oldPriceJOD: 175.00,
+                rating: 4.8,
+                reviews: 148,
+                badge: "احترافي",
+                badgeClass: "from-neonPurple to-indigo-600 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("DUALSENSE EDGE", "PRO WIRELESS CONTROLLER", "#1e1b4b", "#3b82f6", "PS5 ACCESSORY"),
+                variants: ["أبيض وأسود", "أسود منتصف الليل"],
+                description: "ذراع التحكم الاحترافية القابلة للتخصيص بالكامل مع أزرار خلفية قابلة للتبديل، ضبط حساسية الأزرار، وحقيبة حمل فاخرة.",
+                specs: {
+                    "التوافق": "PS5 & PC",
+                    "التخصيص": "أزرار خلفية + عصي تحكم قابلة للتبديل",
+                    "الاهتزاز": "Haptic Feedback & Adaptive Triggers",
+                    "الضمان": "سنة واحدة"
+                }
+            },
+            {
+                id: 3,
+                name: "سماعة بلايستيشن اللاسلكية Pulse Elite",
+                enName: "Sony PlayStation Pulse Elite Wireless Headset",
+                category: "playstation",
+                categoryLabel: "بلايستيشن",
+                priceJOD: 115.00,
+                oldPriceJOD: 130.00,
+                rating: 4.7,
+                reviews: 96,
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("PULSE ELITE", "3D PLANAR MAGNETIC AUDIO", "#0f172a", "#0284c7", "PS5 AUDIO"),
+                variants: ["أبيض قياسي"],
+                description: "استمتع بصوت محيطي ثلاثي الأبعاد فائق النقاء مع مشغلات Planar Magnetic وميكروفون مزود بعزل الضوضاء بالذكاء الاصطناعي.",
+                specs: {
+                    "نوع الصوت": "Planar Magnetic 3D Audio",
+                    "البطارية": "حتى 30 ساعة تشغيل متواصل",
+                    "الاتصال": "PlayStation Link + Bluetooth",
+                    "الضمان": "سنة واحدة"
+                }
+            },
+            {
+                id: 4,
+                name: "نظارة الواقع الافتراضي PlayStation VR2",
+                enName: "Sony PS VR2 Virtual Reality Headset",
+                category: "playstation",
+                categoryLabel: "بلايستيشن",
+                priceJOD: 410.00,
+                oldPriceJOD: 460.00,
+                rating: 4.8,
+                reviews: 84,
+                badge: "خصم خاص",
+                badgeClass: "from-emerald-500 to-teal-600 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("PS VR2", "4K HDR OLED VIRTUAL REALITY", "#090d16", "#2563eb", "PLAYSTATION VR"),
+                variants: ["النسخة الأساسية", "حزمة Horizon Call of the Mountain"],
+                description: "ادخل عوالم افتراضية مذهلة بدقة 4K HDR وشاشات OLED مع تتبع حركة العين واهتزاز الخوذة التفاعلي.",
+                specs: {
+                    "الشاشة": "Dual OLED 2000x2040 لكل عين",
+                    "معدل التحديث": "90Hz / 120Hz",
+                    "التتبع": "تتبع حركة العين + 4 كاميرات مدمجة",
+                    "الضمان": "سنة واحدة"
+                }
+            },
+
+            // --- Xbox ---
+            {
+                id: 5,
+                name: "جهاز إكسبوكس سيريس إكس (Xbox Series X 1TB)",
+                enName: "Microsoft Xbox Series X 1TB Console",
+                category: "xbox",
+                categoryLabel: "إكسبوكس",
+                priceJOD: 395.00,
+                oldPriceJOD: 430.00,
+                rating: 4.9,
+                reviews: 210,
+                badge: "أقوى إكسبوكس",
+                badgeClass: "from-emerald-500 to-green-600 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("XBOX SERIES X", "12 TERAFLOPS • 4K 120FPS", "#052e16", "#16a34a", "XBOX CONSOLE"),
+                variants: ["1TB أسود (قارئ أقراص)", "2TB Galaxy Black"],
+                description: "قوة 12 تيرافلوب من الأداء الخالص للألعاب بدقة 4K حقيقية وسرعة 120 إطار في الثانية مع مكتبة Game Pass الضخمة.",
+                specs: {
+                    "القوة الرسومية": "12 Teraflops RDNA 2",
+                    "السعة التخزينية": "1TB Custom NVMe SSD",
+                    "قارئ الأقراص": "4K UHD Blu-ray",
+                    "الضمان": "سنة كاملة"
+                }
+            },
+            {
+                id: 6,
+                name: "يد تحكم Xbox Elite Wireless Controller Series 2",
+                enName: "Microsoft Xbox Elite Series 2 Pro Controller",
+                category: "xbox",
+                categoryLabel: "إكسبوكس",
+                priceJOD: 135.00,
+                oldPriceJOD: 150.00,
+                rating: 4.8,
+                reviews: 175,
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1580327344181-c1163234e5a0?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("XBOX ELITE 2", "PRO WIRELESS CONTROLLER", "#064e3b", "#10b981", "XBOX ACCESSORY"),
+                variants: ["أسود كامل + قاعدة شحن", "أبيض Core"],
+                description: "مصممة للاعبين المحترفين مع مقابض مطاطية محيطة، أزرار خلفية معدنية، وبطارية مدمجة تدوم حتى 40 ساعة.",
+                specs: {
+                    "التوافق": "Xbox Series X|S, Xbox One, PC",
+                    "البطارية": "داخلية قابلة للشحن حتى 40 ساعة",
+                    "الملحقات": "6 عصي تحكم + 4 أزرار خلفية + حقيبة",
+                    "الضمان": "سنة واحدة"
+                }
+            },
+            {
+                id: 7,
+                name: "سماعة Xbox Wireless Headset الرسمية",
+                enName: "Microsoft Xbox Wireless Gaming Headset",
+                category: "xbox",
+                categoryLabel: "إكسبوكس",
+                priceJOD: 85.00,
+                oldPriceJOD: 95.00,
+                rating: 4.6,
+                reviews: 112,
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("XBOX HEADSET", "DOLBY ATMOS WIRELESS", "#052e16", "#15803d", "XBOX AUDIO"),
+                variants: ["أسود وأخضر"],
+                description: "اقتران مباشر مع جهاز إكسبوكس بدون الحاجة لأي قطعة إضافية، مع دعم صوت Dolby Atmos و DTS Headphone:X.",
+                specs: {
+                    "تقنية الصوت": "Dolby Atmos & Windows Sonic",
+                    "البطارية": "15 ساعة تشغيل + شحن سريع USB-C",
+                    "الاتصال": "Xbox Wireless + Bluetooth 5.2",
+                    "الضمان": "سنة واحدة"
+                }
+            },
+
+            // --- Video Games (Real Official Game Covers & Artwork) ---
+            {
+                id: 8,
+                name: "لعبة Grand Theft Auto VI (GTA 6) - نسخة PS5 القياسية",
+                enName: "GTA 6 VI Grand Theft Auto PS5 Standard",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 55.00,
+                oldPriceJOD: 65.00,
+                rating: 5.0,
+                reviews: 520,
+                badge: "الأكثر طلباً 🔥",
+                badgeClass: "from-pink-600 to-neonPurple text-white",
+                images: [
+                    "https://media-rockstargames-com.akamaized.net/mfe6/prod/__common/img/71d4d17edcd49703a5ea446cc0e588e6.jpg",
+                    "https://media-rockstargames-com.akamaized.net/mfe6/prod/__common/img/c4db584587562564147000185081904c.jpg"
+                ],
+                fallback: createGamePosterSVG("GTA VI", "VICE CITY • LEONIDA", "#ec4899", "#f97316", "ROCKSTAR GAMES • PS5"),
+                variants: ["نسخة PS5 (قرص)", "نسخة Xbox Series X (قرص)"],
+                description: "اللعبة الأضخم في التاريخ! استكشف ولاية ليونيدا ومدينة فايس سيتي النابضة بالحياة في مغامرة عالم مفتوح غير مسبوقة.",
+                specs: {
+                    "المنصة": "PlayStation 5 / Xbox Series X",
+                    "النوع": "عالم مفتوح / أكشن ومغامرات",
+                    "الدقة": "4K HDR + Ray Tracing",
+                    "الحالة": "جديد ومغلف بالكامل"
+                }
+            },
+            {
+                id: 9,
+                name: "حزمة GTA VI Collector's Edition المحدودة",
+                enName: "GTA 6 VI Collectors Edition Box",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 185.00,
+                oldPriceJOD: 210.00,
+                rating: 5.0,
+                reviews: 89,
+                badge: "إصدار نادر 👑",
+                badgeClass: "from-neonGold to-amber-600 text-slate-950",
+                images: [
+                    "https://media-rockstargames-com.akamaized.net/mfe6/prod/__common/img/c4db584587562564147000185081904c.jpg",
+                    "https://media-rockstargames-com.akamaized.net/mfe6/prod/__common/img/71d4d17edcd49703a5ea446cc0e588e6.jpg"
+                ],
+                fallback: createGamePosterSVG("GTA VI", "COLLECTOR'S EDITION", "#9333ea", "#f59e0b", "LIMITED EDITION BOX"),
+                variants: ["نسخة PS5 Collector's", "نسخة Xbox Collector's"],
+                description: "نسخة المقتنين الحصرية تشمل علبة معدنية SteelBook، خريطة فايس سيتي القماشية، مجسم تذكاري، ومحتوى رقمي حصري داخل اللعبة.",
+                specs: {
+                    "المحتويات": "اللعبة + SteelBook + خريطة + مجسم",
+                    "المكافآت": "سيارات وأسلحة حصرية في GTA Online",
+                    "الكمية": "محدودة جداً",
+                    "الحالة": "أصلي ومختوم"
+                }
+            },
+            {
+                id: 10,
+                name: "لعبة EA Sports FC 26 - تعليق عربي كامل",
+                enName: "EA Sports FC 26 FIFA Football PS5",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 49.00,
+                oldPriceJOD: 55.00,
+                rating: 4.7,
+                reviews: 265,
+                badge: "جديد",
+                badgeClass: "from-neonCyan to-emerald-500 text-slate-950",
+                images: [
+                    "https://media.rawg.io/media/games/f24/f2493ea338fe7bd3c7d73750a85a0959.jpg",
+                    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("EA SPORTS FC 26", "ARABIC COMMENTARY EDITION", "#065f46", "#10b981", "EA SPORTS • PS5"),
+                variants: ["نسخة PS5", "نسخة PS4", "نسخة Xbox"],
+                description: "تجربة كرة القدم الأكثر واقعية مع تعليق عربي رسمي، فيزياء كرة مطورة، وأحدث انتقالات اللاعبين والأطقم للموسم الجديد.",
+                specs: {
+                    "اللغة": "قوائم وتعليق عربي كامل",
+                    "عدد اللاعبين": "1-4 محلي / حتى 22 أونلاين",
+                    "التقنية": "HyperMotionV المحدثة",
+                    "المنصة": "PS5 / Xbox"
+                }
+            },
+            {
+                id: 11,
+                name: "لعبة Call of Duty: Black Ops 6",
+                enName: "Call of Duty Black Ops 6 PS5 Shooter",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 52.00,
+                oldPriceJOD: 59.00,
+                rating: 4.8,
+                reviews: 190,
+                badge: null,
+                images: [
+                    "https://media.rawg.io/media/games/15c/15c95a4915f88a3e31c8371d6ae4c569.jpg",
+                    "https://media.rawg.io/media/games/73e/73eecb8909e0c39fb246f457b5d6cbbe.jpg"
+                ],
+                fallback: createGamePosterSVG("BLACK OPS 6", "CALL OF DUTY • VAULT EDITION", "#18181b", "#ea580c", "ACTIVISION • PS5"),
+                variants: ["نسخة PS5", "نسخة Xbox Series X"],
+                description: "أكشن وتجسس سينمائي مذهل مع نظام الحركة الجديد Omnimovement، طور اللعب الجماعي التنافسي، وعودة طور الزومبي الكلاسيكي.",
+                specs: {
+                    "النوع": "تصويب منظور الشخص الأول (FPS)",
+                    "الأطوار": "قصة + أونلاين + زومبي",
+                    "معدل الإطارات": "يدعم 120FPS",
+                    "الحالة": "جديد ومغلف"
+                }
+            },
+            {
+                id: 12,
+                name: "لعبة Marvel's Spider-Man 2 - نسخة PS5",
+                enName: "Marvel Spider-Man 2 PlayStation 5 Exclusive",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 45.00,
+                oldPriceJOD: 55.00,
+                rating: 4.9,
+                reviews: 340,
+                badge: "حصرية PS5",
+                badgeClass: "from-red-600 to-rose-700 text-white",
+                images: [
+                    "https://media.rawg.io/media/games/9aa/9aa42d16d425fa6f179fc9dc2f763647.jpg",
+                    "https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg"
+                ],
+                fallback: createGamePosterSVG("SPIDER-MAN 2", "BE GREATER. TOGETHER.", "#991b1b", "#1e293b", "PLAYSTATION STUDIOS"),
+                variants: ["نسخة الشرق الأوسط (مترجمة للعربية)"],
+                description: "العب بشخصيتي بيتر باركر ومايلز موراليس في مدينة نيويورك الموسعة وواجه فينوم بقدرات العنكبوت الخارقة والتنقل الفوري.",
+                specs: {
+                    "اللغة": "ترجمة ودبلجة عربية رسمية",
+                    "التحميل": "فوري بفضل SSD PS5",
+                    "المنصة": "حصرياً على PlayStation 5",
+                    "الحالة": "جديد ومغلف"
+                }
+            },
+            {
+                id: 13,
+                name: "لعبة Red Dead Redemption 2 - النسخة الكاملة",
+                enName: "Red Dead Redemption 2 Rockstar Games PS4 PS5",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 29.00,
+                oldPriceJOD: 39.00,
+                rating: 5.0,
+                reviews: 615,
+                badge: "أسطورية ⭐",
+                badgeClass: "from-red-700 to-amber-600 text-white",
+                images: [
+                    "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
+                    "https://media.rawg.io/media/screenshots/722/722c0c40d23051962729713d02f3b58e.jpg"
+                ],
+                fallback: createGamePosterSVG("RED DEAD II", "OUTLAWS FOR LIFE", "#7f1d1d", "#b45309", "ROCKSTAR GAMES"),
+                variants: ["نسخة PlayStation", "نسخة Xbox"],
+                description: "تحفة روكستار الخالدة في الغرب الأمريكي المتوحش. عش قصة آرثر مورغان وعصابة فان دير ليند في أضخم عالم تفاعلي.",
+                specs: {
+                    "النوع": "عالم مفتوح / أكشن ومغامرات",
+                    "الأطوار": "قصة ملحمية + Red Dead Online",
+                    "المطور": "Rockstar Games",
+                    "الحالة": "جديد ومغلف"
+                }
+            },
+            {
+                id: 14,
+                name: "لعبة God of War Ragnarök - نسخة PS5",
+                enName: "God of War Ragnarok PS5 Arabic",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 42.00,
+                oldPriceJOD: 55.00,
+                rating: 4.9,
+                reviews: 430,
+                badge: "لعبة العام 🏆",
+                badgeClass: "from-sky-500 to-blue-700 text-white",
+                images: [
+                    "https://media.rawg.io/media/games/1c3/1c305096502c475c00276c827f0fd697.jpg",
+                    "https://media.rawg.io/media/games/4be/4be6a6ad0364751a96229c56bf69be59.jpg"
+                ],
+                fallback: createGamePosterSVG("GOD OF WAR", "RAGNARÖK • PS5", "#0c4a6e", "#0284c7", "PLAYSTATION STUDIOS"),
+                variants: ["نسخة الشرق الأوسط (دبلجة عربية)"],
+                description: "انطلق مع كريتوس وأتريوس في رحلة أسطورية عبر العوالم التسعة لمواجهة ثور وأودين قبل حلول راغناروك.",
+                specs: {
+                    "اللغة": "دبلجة وترجمة عربية رسمية",
+                    "الدقة": "4K 60FPS / 120Hz",
+                    "المنصة": "PlayStation 5",
+                    "الحالة": "جديد ومغلف"
+                }
+            },
+            {
+                id: 15,
+                name: "لعبة Elden Ring: Shadow of the Erdtree Edition",
+                enName: "Elden Ring Shadow of the Erdtree PS5 Xbox",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 54.00,
+                oldPriceJOD: 62.00,
+                rating: 4.9,
+                reviews: 378,
+                badge: "النسخة الكاملة",
+                badgeClass: "from-amber-500 to-yellow-700 text-slate-950",
+                images: [
+                    "https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a55ce85.jpg",
+                    "https://media.rawg.io/media/screenshots/338/3383431c740f7024486043f79221d6a7.jpg"
+                ],
+                fallback: createGamePosterSVG("ELDEN RING", "SHADOW OF THE ERDTREE", "#451a03", "#d97706", "FROMSOFTWARE • PS5"),
+                variants: ["نسخة PS5 (اللعبة + التوسعة)", "نسخة Xbox Series X"],
+                description: "تشمل اللعبة الأصلية الفائزة بلعبة العام بالإضافة إلى توسعة Shadow of the Erdtree الضخمة في عالم الأراضي الوسطى.",
+                specs: {
+                    "المحتوى": "اللعبة الأساسية + توسعة Erdtree",
+                    "النوع": "أكشن RPG / عالم مفتوح",
+                    "المطور": "FromSoftware",
+                    "الحالة": "جديد ومغلف"
+                }
+            },
+            {
+                id: 16,
+                name: "لعبة Cyberpunk 2077: Ultimate Edition",
+                enName: "Cyberpunk 2077 Ultimate Edition Phantom Liberty PS5",
+                category: "games",
+                categoryLabel: "ألعاب الفيديو",
+                priceJOD: 44.00,
+                oldPriceJOD: 52.00,
+                rating: 4.8,
+                reviews: 295,
+                badge: "تحديث 2.1",
+                badgeClass: "from-yellow-400 to-cyan-500 text-slate-950",
+                images: [
+                    "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
+                    "https://media.rawg.io/media/screenshots/430/43083010620045017150681041011402.jpg"
+                ],
+                fallback: createGamePosterSVG("CYBERPUNK 2077", "ULTIMATE EDITION + PHANTOM LIBERTY", "#eab308", "#06b6d4", "CD PROJEKT RED"),
+                variants: ["نسخة PS5 Ultimate", "نسخة Xbox Series X"],
+                description: "عش أجواء مدينة نايت سيتي المستقبلية مع التحديث الشامل 2.1 وتوسعة التجسس Phantom Liberty المضمنة بالكامل.",
+                specs: {
+                    "المحتوى": "اللعبة + توسعة Phantom Liberty",
+                    "اللغة": "مترجمة للعربية",
+                    "التقنية": "Ray Tracing & 60FPS",
+                    "الحالة": "جديد ومغلف"
+                }
+            },
+
+            // --- Smartphones ---
+            {
+                id: 17,
+                name: "هاتف آيفون 16 برو ماكس (iPhone 16 Pro Max)",
+                enName: "Apple iPhone 16 Pro Max 256GB 512GB Titanium",
+                category: "smartphones",
+                categoryLabel: "هواتف ذكية",
+                priceJOD: 949.00,
+                oldPriceJOD: 999.00,
+                rating: 4.9,
+                reviews: 410,
+                badge: "رائد أبل",
+                badgeClass: "from-neonPurple to-indigo-600 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("IPHONE 16 PRO MAX", "A18 PRO • TITANIUM", "#1e1b4b", "#6366f1", "APPLE FLAGSHIP"),
+                variants: ["256GB تيتانيوم صحراوي", "512GB تيتانيوم طبيعي", "1TB تيتانيوم أسود"],
+                description: "أقوى آيفون على الإطلاق بشاشة 6.9 إنش، معالج A18 Pro الخارق، زر التحكم بالكاميرا، وتصوير فيديو 4K 120fps Dolby Vision.",
+                specs: {
+                    "الشاشة": "6.9 إنش Super Retina XDR 120Hz",
+                    "المعالج": "Apple A18 Pro (3nm)",
+                    "الكاميرا": "48MP رئيسية + 5x تقريب بصري",
+                    "الضمان": "كفالة أبل الرسمية سنة"
+                }
+            },
+            {
+                id: 18,
+                name: "هاتف سامسونج جالاكسي S25 ألترا (Galaxy S25 Ultra)",
+                enName: "Samsung Galaxy S25 Ultra 512GB AI Smartphone",
+                category: "smartphones",
+                categoryLabel: "هواتف ذكية",
+                priceJOD: 879.00,
+                oldPriceJOD: 940.00,
+                rating: 4.9,
+                reviews: 285,
+                badge: "جديد 2026 🔥",
+                badgeClass: "from-neonCyan to-blue-600 text-slate-950",
+                images: [
+                    "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("GALAXY S25 ULTRA", "SNAPDRAGON 8 ELITE • 200MP", "#0f172a", "#0284c7", "SAMSUNG GALAXY AI"),
+                variants: ["512GB تيتانيوم فضي", "512GB تيتانيوم أسود", "1TB تيتانيوم أزرق"],
+                description: "قمة هواتف أندرويد بالذكاء الاصطناعي Galaxy AI، معالج Snapdragon 8 Elite، كاميرا 200 ميجابكسل، وقلم S Pen المدمج.",
+                specs: {
+                    "الشاشة": "6.9 إنش Dynamic AMOLED 2X 120Hz",
+                    "المعالج": "Snapdragon 8 Elite for Galaxy",
+                    "الكاميرا": "200MP + زوم رقمي حتى 100x",
+                    "البطارية": "5000mAh شحن سريع 45W"
+                }
+            },
+            {
+                id: 19,
+                name: "هاتف الألعاب Asus ROG Phone 8 Pro",
+                enName: "Asus ROG Phone 8 Pro Gaming Smartphone",
+                category: "smartphones",
+                categoryLabel: "هواتف ذكية",
+                priceJOD: 760.00,
+                oldPriceJOD: 820.00,
+                rating: 4.8,
+                reviews: 132,
+                badge: "وحش الألعاب 🎮",
+                badgeClass: "from-rose-600 to-orange-500 text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("ROG PHONE 8 PRO", "165HZ AMOLED • 24GB RAM", "#4c0519", "#e11d48", "REPUBLIC OF GAMERS"),
+                variants: ["16GB RAM / 512GB", "24GB RAM / 1TB + مبرد"],
+                description: "مصمم خصيصاً للاعبين المحترفين بشاشة 165Hz فائقة الاستجابة، أزرار كتف AirTrigger، ونظام تبريد متطور مع إضاءة AniMe Vision.",
+                specs: {
+                    "الشاشة": "6.78 إنش AMOLED بتردد 165Hz",
+                    "الذاكرة": "تصل إلى 24GB LPDDR5X RAM",
+                    "البطارية": "5500mAh شحن 65W + منفذ جانبي",
+                    "ميزات الألعاب": "أزرار AirTrigger + نظام تبريد X"
+                }
+            },
+
+            // --- Accessories & Monitors ---
+            {
+                id: 20,
+                name: "شاشة ألعاب احترافية 27 إنش OLED 240Hz 0.03ms",
+                enName: "27 Inch OLED 240Hz Gaming Monitor 2K",
+                category: "accessories",
+                categoryLabel: "شاشات وإكسسوارات",
+                priceJOD: 540.00,
+                oldPriceJOD: 610.00,
+                rating: 4.9,
+                reviews: 164,
+                badge: "OLED 240Hz",
+                badgeClass: "from-neonCyan to-neonPurple text-white",
+                images: [
+                    "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=850&q=85",
+                    "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=850&q=85"
+                ],
+                fallback: createGamePosterSVG("OLED 240HZ", "0.03MS • HDMI 2.1 GAMING MONITOR", "#090d16", "#7c3aed", "PRO GAMING DISPLAY"),
+                variants: ["27 إنش 2K 240Hz", "32 إنش 4K 240Hz"],
+                description: "ألوان سوداء حقيقية وتباين لا نهائي بفضل لوحة OLED مع سرعة استجابة فورية 0.03ms ومنافذ HDMI 2.1 المثالية لـ PS5 و PC.",
+                specs: {
+                    "اللوحة والدقة": "27 إنش QHD OLED (2560x1440)",
+                    "السرعة": "240Hz / استجابة 0.03ms",
+                    "المنافذ": "2x HDMI 2.1 + DisplayPort 1.4",
+                    "المزامنة": "NVIDIA G-SYNC & FreeSync Premium"
+                }
+            }
+        ];
+
+        // --- 2. Application State ---
+        let state = {
+            category: 'all',
+            searchQuery: '',
+            sortBy: 'featured',
+            currency: 'JOD',
+            exchangeRate: 1.41,
+            cart: JSON.parse(localStorage.getItem('tz_cart')) || [],
+            wishlist: JSON.parse(localStorage.getItem('tz_wishlist')) || [],
+            compare: JSON.parse(localStorage.getItem('tz_compare')) || [],
+            promoDiscount: 0,
+            promoCode: ''
+        };
+
+        // --- 3. Currency & Formatting ---
+        function formatPrice(priceJOD) {
+            if (state.currency === 'JOD') {
+                return `${priceJOD.toFixed(2)} د.أ`;
+            }
+            return `$${(priceJOD * state.exchangeRate).toFixed(2)}`;
+        }
+
+        function toggleCurrency() {
+            state.currency = state.currency === 'JOD' ? 'USD' : 'JOD';
+            document.getElementById('currency-label').textContent = state.currency === 'JOD' ? 'JOD د.أ' : 'USD $';
+            renderProducts();
+            renderCart();
+            renderWishlist();
+            showToast(`تم التحويل إلى ${state.currency === 'JOD' ? 'الدينار الأردني (JOD)' : 'الدولار الأمريكي (USD)'}`);
+        }
+
+        // --- 4. Countdown Timer & Promo Code ---
+        function startCountdown() {
+            let totalSeconds = 8 * 3600 + 45 * 60 + 19;
+            setInterval(() => {
+                if (totalSeconds <= 0) totalSeconds = 12 * 3600;
+                totalSeconds--;
+                const h = Math.floor(totalSeconds / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        function copyPromoCode(code) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ كود الخصم (${code})! الصقه في السلة للحصول على خصم 15%`);
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input').value.trim().toUpperCase();
+            const statusEl = document.getElementById('promo-status');
+            statusEl.classList.remove('hidden', 'text-emerald-400', 'text-red-400');
+
+            if (input === 'TECHNO15' || input === 'TZ15') {
+                state.promoDiscount = 0.15;
+                state.promoCode = input;
+                statusEl.textContent = `✓ تم تفعيل كود الخصم (${input}) بنسبة 15% بنجاح!`;
+                statusEl.classList.add('text-emerald-400');
+                showToast('تم تطبيق خصم 15% على سلة التسوق!');
+            } else {
+                state.promoDiscount = 0;
+                state.promoCode = '';
+                statusEl.textContent = '✕ كود الخصم غير صحيح. جرب الكود: TECHNO15';
+                statusEl.classList.add('text-red-400');
+            }
+            renderCart();
+        }
+
+        // --- 5. Render Products Grid ---
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+
+            let filtered = products.filter(p => {
+                const matchCat = state.category === 'all' || p.category === state.category;
+                const q = state.searchQuery.trim().toLowerCase();
+                const matchQuery = !q || 
+                    p.name.toLowerCase().includes(q) || 
+                    p.enName.toLowerCase().includes(q) || 
+                    p.description.toLowerCase().includes(q) ||
+                    p.categoryLabel.includes(q);
+                return matchCat && matchQuery;
+            });
+
+            if (state.sortBy === 'price-asc') filtered.sort((a, b) => a.priceJOD - b.priceJOD);
+            else if (state.sortBy === 'price-desc') filtered.sort((a, b) => b.priceJOD - a.priceJOD);
+            else if (state.sortBy === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+            resultsCount.textContent = `عرض ${filtered.length} من أصل ${products.length} منتج`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const isWished = state.wishlist.includes(p.id);
+                const isCompared = state.compare.includes(p.id);
+
+                return `
+                <div class="bg-cardBg hover:bg-cardHover border border-slate-800/90 hover:border-slate-700 rounded-3xl overflow-hidden flex flex-col transition-all duration-300 group shadow-xl">
+                    <!-- Product Image & Quick Actions -->
+                    <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                        <img 
+                            src="${p.images[0]}" 
+                            onerror="this.src='${p.fallback}'"
+                            alt="${p.name}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-cardBg via-transparent to-transparent opacity-70"></div>
+                        
+                        ${p.badge ? `
+                            <span class="absolute top-3 right-3 bg-gradient-to-r ${p.badgeClass} text-xs font-black px-3 py-1 rounded-full shadow-lg">
+                                ${p.badge}
+                            </span>
+                        ` : ''}
+
+                        <!-- Floating Action Buttons (Wishlist & Compare) -->
+                        <div class="absolute top-3 left-3 flex flex-col gap-2">
+                            <button 
+                                onclick="event.stopPropagation(); toggleWishlist(${p.id})" 
+                                title="${isWished ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}"
+                                class="w-9 h-9 rounded-xl backdrop-blur border transition-all flex items-center justify-center ${isWished ? 'bg-pink-600/90 border-pink-400 text-white' : 'bg-slate-950/75 border-slate-700 text-slate-300 hover:text-pink-400'}"
+                            >
+                                <i class="${isWished ? 'fa-solid' : 'fa-regular'} fa-heart text-sm"></i>
+                            </button>
+                            <button 
+                                onclick="event.stopPropagation(); toggleCompare(${p.id})" 
+                                title="مقارنة المواصفات"
+                                class="w-9 h-9 rounded-xl backdrop-blur border transition-all flex items-center justify-center ${isCompared ? 'bg-neonPurple border-purple-300 text-white' : 'bg-slate-950/75 border-slate-700 text-slate-300 hover:text-neonPurple'}"
+                            >
+                                <i class="fa-solid fa-code-compare text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quick View Button -->
+                        <button 
+                            onclick="event.stopPropagation(); openProductModal(${p.id})" 
+                            class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-slate-950/85 hover:bg-neonCyan text-white hover:text-slate-950 backdrop-blur border border-slate-700 text-xs font-bold opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1.5"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                            <span>المواصفات</span>
+                        </button>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="text-neonCyan font-bold">${p.categoryLabel}</span>
+                                <div class="flex items-center gap-1 text-neonGold font-bold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span>${p.rating}</span>
+                                    <span class="text-slate-500 font-normal">(${p.reviews})</span>
+                                </div>
+                            </div>
+                            <h3 onclick="openProductModal(${p.id})" class="text-sm sm:text-base font-extrabold text-white group-hover:text-neonCyan transition-colors line-clamp-2 cursor-pointer leading-snug">
+                                ${p.name}
+                            </h3>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                ${p.oldPriceJOD ? `<div class="text-xs text-slate-500 line-through">${formatPrice(p.oldPriceJOD)}</div>` : ''}
+                                <div class="text-lg font-black text-white">${formatPrice(p.priceJOD)}</div>
+                            </div>
+
+                            <button 
+                                onclick="addToCart(${p.id})" 
+                                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-gradient-to-l hover:from-neonCyan hover:to-neonBlue text-white hover:text-slate-950 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-2 border border-slate-700 hover:border-transparent"
+                            >
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // --- 6. Filtering, Search & Sort ---
+        function filterCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-l from-neonCyan to-neonBlue text-slate-950 shadow-neon-cyan";
+                } else {
+                    btn.className = "cat-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cardBg text-slate-300 hover:text-white border border-slate-800";
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            document.getElementById('search-input-desktop').value = val;
+            document.getElementById('search-input-mobile').value = val;
+            renderProducts();
+        }
+
+        function handleSort(val) {
+            state.sortBy = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.searchQuery = '';
+            state.sortBy = 'featured';
+            document.getElementById('search-input-desktop').value = '';
+            document.getElementById('search-input-mobile').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            filterCategory('all');
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- 7. Product Quick View Modal with Multi-Image Gallery & Variants ---
+        let selectedVariant = '';
+
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            selectedVariant = p.variants[0];
+            const modal = document.getElementById('product-modal');
+            const body = document.getElementById('product-modal-body');
+
+            const specsRows = Object.entries(p.specs).map(([key, val]) => `
+                <div class="flex items-center justify-between py-2 border-b border-slate-800/80 text-xs sm:text-sm">
+                    <span class="text-slate-400 font-semibold">${key}:</span>
+                    <span class="text-white font-bold">${val}</span>
+                </div>
+            `).join('');
+
+            body.innerHTML = `
+                <!-- Left/Right Image Gallery -->
+                <div class="lg:col-span-6 bg-slate-950 p-5 flex flex-col justify-between">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 relative">
+                        <img id="modal-main-img" src="${p.images[0]}" onerror="this.src='${p.fallback}'" alt="${p.name}" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Thumbnails -->
+                    <div class="flex items-center gap-3 mt-4">
+                        ${p.images.map((imgUrl, idx) => `
+                            <button onclick="document.getElementById('modal-main-img').src='${imgUrl}'" class="w-20 h-16 rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-neonCyan' : 'border-slate-800'} hover:border-neonCyan transition">
+                                <img src="${imgUrl}" onerror="this.onerror=null; this.src='${p.fallback}'" class="w-full h-full object-cover">
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Product Details & Specs -->
+                <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="px-3 py-1 rounded-lg bg-neonCyan/15 text-neonCyan font-bold">${p.categoryLabel}</span>
+                            <span class="text-neonGold font-bold"><i class="fa-solid fa-star ml-1"></i>${p.rating} (${p.reviews} تقييم)</span>
+                        </div>
+
+                        <h3 class="text-xl sm:text-2xl font-black text-white leading-snug">${p.name}</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${p.description}</p>
+
+                        <!-- Variant Selector -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 mb-2">اختر النسخة / السعة:</label>
+                            <div class="flex flex-wrap gap-2">
+                                ${p.variants.map((v, i) => `
+                                    <button 
+                                        type="button"
+                                        onclick="selectModalVariant(this, '${v}')" 
+                                        class="variant-pill px-3.5 py-2 rounded-xl text-xs font-bold border transition ${i === 0 ? 'bg-neonCyan/15 border-neonCyan text-neonCyan' : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'}"
+                                    >
+                                        ${v}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Specs Table -->
+                        <div class="bg-slate-900/80 rounded-2xl p-3.5 border border-slate-800">
+                            ${specsRows}
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer Add to Cart -->
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
+                        <div>
+                            ${p.oldPriceJOD ? `<div class="text-xs text-slate-500 line-through">${formatPrice(p.oldPriceJOD)}</div>` : ''}
+                            <div class="text-2xl font-black text-neonCyan">${formatPrice(p.priceJOD)}</div>
+                        </div>
+                        <button 
+                            onclick="addToCart(${p.id}, selectedVariant); closeProductModal();" 
+                            class="px-6 py-3.5 rounded-2xl bg-gradient-to-l from-neonCyan to-neonBlue text-slate-950 font-black text-sm hover:opacity-95 shadow-neon-cyan transition flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>أضف للسلة الآن</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectModalVariant(btn, variant) {
+            selectedVariant = variant;
+            document.querySelectorAll('.variant-pill').forEach(el => {
+                el.className = "variant-pill px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500";
+            });
+            btn.className = "variant-pill px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-neonCyan/15 border-neonCyan text-neonCyan";
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- 8. Wishlist System ---
+        function toggleWishlist(productId) {
+            const idx = state.wishlist.indexOf(productId);
+            const p = products.find(item => item.id === productId);
+            if (idx === -1) {
+                state.wishlist.push(productId);
+                showToast(`تمت إضافة "${p.name}" إلى المفضلة ❤️`);
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast(`تمت إزالة المنتج من المفضلة`);
+            }
+            localStorage.setItem('tz_wishlist', JSON.stringify(state.wishlist));
+            renderProducts();
+            renderWishlist();
+        }
+
+        function renderWishlist() {
+            const badge = document.getElementById('wishlist-badge');
+            const drawerCount = document.getElementById('drawer-wishlist-count');
+            const container = document.getElementById('wishlist-items-container');
+
+            badge.textContent = state.wishlist.length;
+            drawerCount.textContent = state.wishlist.length;
+
+            if (state.wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <i class="fa-regular fa-heart text-4xl text-slate-600 mb-3"></i>
+                        <h4 class="text-base font-bold text-white">قائمة المفضلة فارغة</h4>
+                        <p class="text-xs text-slate-400 mt-1">اضغط على أيقونة القلب لحفظ المنتجات التي تعجبك</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.wishlist.map(id => {
+                const p = products.find(item => item.id === id);
+                if (!p) return '';
+                return `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex items-center gap-3">
+                        <img src="${p.images[0]}" onerror="this.src='${p.fallback}'" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold text-white truncate">${p.name}</h4>
+                            <div class="text-neonCyan font-black text-sm mt-1">${formatPrice(p.priceJOD)}</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="addToCart(${p.id}); toggleWishlistDrawer();" class="px-3 py-1 rounded-lg bg-neonCyan text-slate-950 font-extrabold text-[11px]">
+                                    نقل للسلة
+                                </button>
+                                <button onclick="toggleWishlist(${p.id})" class="text-xs text-slate-400 hover:text-red-400">
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleWishlistDrawer() {
+            const drawer = document.getElementById('wishlist-drawer');
+            const overlay = document.getElementById('wishlist-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // --- 9. Product Comparison System ---
+        function toggleCompare(productId) {
+            const idx = state.compare.indexOf(productId);
+            if (idx !== -1) {
+                state.compare.splice(idx, 1);
+                showToast('تمت إزالة المنتج من جدول المقارنة');
+            } else {
+                if (state.compare.length >= 3) {
+                    showToast('يمكنك مقارنة 3 منتجات كحد أقصى في نفس الوقت!');
+                    return;
+                }
+                state.compare.push(productId);
+                showToast('تمت إضافة المنتج للمقارنة ⚖️');
+            }
+            localStorage.setItem('tz_compare', JSON.stringify(state.compare));
+            updateCompareBadges();
+            renderProducts();
+        }
+
+        function updateCompareBadges() {
+            document.getElementById('compare-badge').textContent = state.compare.length;
+            document.getElementById('toolbar-compare-count').textContent = state.compare.length;
+        }
+
+        function clearCompare() {
+            state.compare = [];
+            localStorage.setItem('tz_compare', JSON.stringify(state.compare));
+            updateCompareBadges();
+            renderProducts();
+            openCompareModal();
+        }
+
+        function openCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            const container = document.getElementById('compare-table-container');
+
+            if (state.compare.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-code-compare text-4xl text-slate-600 mb-3"></i>
+                        <h4 class="text-lg font-bold text-white">لم تختر أي منتجات للمقارنة بعد</h4>
+                        <p class="text-xs text-slate-400 mt-1">اضغط على زر المقارنة (<i class="fa-solid fa-code-compare"></i>) على بطاقة أي منتج لإضافته هنا</p>
+                    </div>
+                `;
+            } else {
+                const items = state.compare.map(id => products.find(p => p.id === id)).filter(Boolean);
+                container.innerHTML = `
+                    <table class="w-full text-right border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-slate-800">
+                                <th class="p-3 text-xs text-slate-400 w-36">المواصفات</th>
+                                ${items.map(p => `
+                                    <th class="p-3 align-top">
+                                        <div class="bg-slate-900 rounded-2xl p-3 border border-slate-800 relative">
+                                            <button onclick="toggleCompare(${p.id}); openCompareModal();" class="absolute top-2 left-2 text-slate-500 hover:text-red-400 text-xs">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                            <img src="${p.images[0]}" onerror="this.src='${p.fallback}'" class="w-full h-28 object-cover rounded-xl mb-2">
+                                            <div class="text-xs font-extrabold text-white line-clamp-2">${p.name}</div>
+                                        </div>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+                            <tr>
+                                <td class="p-3 font-bold text-slate-400">السعر</td>
+                                ${items.map(p => `<td class="p-3 font-black text-neonCyan text-base">${formatPrice(p.priceJOD)}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-400">التقييم</td>
+                                ${items.map(p => `<td class="p-3 text-neonGold font-bold"><i class="fa-solid fa-star ml-1"></i>${p.rating} (${p.reviews})</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-400">القسم</td>
+                                ${items.map(p => `<td class="p-3 text-slate-200">${p.categoryLabel}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-slate-400">أبرز المواصفات</td>
+                                ${items.map(p => `
+                                    <td class="p-3 align-top">
+                                        <ul class="space-y-1 text-xs text-slate-300">
+                                            ${Object.entries(p.specs).map(([k, v]) => `<li><span class="text-slate-500">${k}:</span> ${v}</li>`).join('')}
+                                        </ul>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3"></td>
+                                ${items.map(p => `
+                                    <td class="p-3">
+                                        <button onclick="addToCart(${p.id}); closeCompareModal();" class="w-full py-2.5 rounded-xl bg-neonCyan text-slate-950 font-extrabold text-xs">
+                                            + أضف للسلة
+                                        </button>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- 10. Shopping Cart Logic ---
+        function saveCart() {
+            localStorage.setItem('tz_cart', JSON.stringify(state.cart));
+            renderCart();
+        }
+
+        function addToCart(productId, variant = null) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const chosenVariant = variant || p.variants[0];
+            const existing = state.cart.find(item => item.id === productId && item.variant === chosenVariant);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: p.id, variant: chosenVariant, qty: 1 });
+            }
+
+            saveCart();
+            showToast(`تمت إضافة "${p.name}" إلى السلة 🛒`);
+        }
+
+        function updateCartQty(index, delta) {
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            saveCart();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            saveCart();
+        }
+
+        function calculateTotals() {
+            let subtotalJOD = 0;
+            state.cart.forEach(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (p) subtotalJOD += p.priceJOD * item.qty;
+            });
+            const discountJOD = subtotalJOD * state.promoDiscount;
+            const totalJOD = subtotalJOD - discountJOD;
+            return { subtotalJOD, discountJOD, totalJOD };
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-cart-count');
+            const footer = document.getElementById('cart-footer');
+
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalQty;
+            drawerCount.textContent = totalQty;
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-600 text-3xl mb-4">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">سلة التسوق فارغة</h4>
+                        <p class="text-xs text-slate-400 mt-1 mb-6 max-w-xs">أضف أجهزة بلايستيشن، ألعاب GTA VI، أو هواتف ذكية لتبدأ الطلب</p>
+                        <button onclick="toggleCartDrawer()" class="px-6 py-2.5 rounded-xl bg-neonCyan text-slate-950 font-extrabold text-sm">
+                            تصفح المنتجات
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = state.cart.map((item, idx) => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return '';
+                return `
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex gap-3 items-center">
+                        <img src="${p.images[0]}" onerror="this.src='${p.fallback}'" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${p.name}</h4>
+                            <span class="inline-block text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded mt-1">${item.variant}</span>
+                            <div class="text-neonCyan font-black text-sm mt-1">${formatPrice(p.priceJOD * item.qty)}</div>
+                            
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center bg-slate-950 border border-slate-800 rounded-lg">
+                                    <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 text-slate-300 hover:text-neonCyan font-bold">+</button>
+                                    <span class="px-2.5 text-xs font-bold text-white">${item.qty}</span>
+                                    <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 text-slate-300 hover:text-red-400 font-bold">-</button>
+                                </div>
+                                <button onclick="removeCartItem(${idx})" class="text-slate-500 hover:text-red-400 text-xs p-1">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const { subtotalJOD, discountJOD, totalJOD } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotalJOD);
+            document.getElementById('cart-total').textContent = formatPrice(totalJOD);
+            document.getElementById('chk-final-amount').textContent = formatPrice(totalJOD);
+
+            const discountRow = document.getElementById('discount-row');
+            if (discountJOD > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `-${formatPrice(discountJOD)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+        }
+
+        function toggleCartDrawer(forceOpen = null) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (forceOpen === true || (forceOpen === null && isClosed)) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // --- 11. Checkout & Electronic Invoice ---
+        function openCheckoutModal() {
+            toggleCartDrawer(false);
+            document.getElementById('checkout-step-form').classList.remove('hidden');
+            document.getElementById('checkout-step-invoice').classList.add('hidden');
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('chk-name').value;
+            const phone = document.getElementById('chk-phone').value;
+            const city = document.getElementById('chk-city').value;
+            const address = document.getElementById('chk-address').value;
+            const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+            const orderId = `#TZ-${Math.floor(10000 + Math.random() * 90000)}`;
+            const { totalJOD } = calculateTotals();
+
+            document.getElementById('inv-order-id').textContent = orderId;
+            document.getElementById('invoice-details-box').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">اسم العميل:</span><span class="font-bold text-white">${name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">رقم الهاتف:</span><span class="font-bold text-white" dir="ltr">${phone}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">عنوان التوصيل:</span><span class="font-bold text-white">${city} - ${address}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">طريقة الدفع:</span><span class="font-bold text-neonPurple">${payMethod}</span></div>
+                <div class="flex justify-between pt-2 border-t border-slate-800 text-sm">
+                    <span class="text-slate-400 font-bold">المبلغ الإجمالي:</span>
+                    <span class="font-black text-neonCyan">${formatPrice(totalJOD)}</span>
+                </div>
+            `;
+
+            // Clear Cart
+            state.cart = [];
+            state.promoDiscount = 0;
+            state.promoCode = '';
+            saveCart();
+
+            document.getElementById('checkout-step-form').classList.add('hidden');
+            document.getElementById('checkout-step-invoice').classList.remove('hidden');
+        }
+
+        // --- 12. Toast Notification ---
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = "bg-slate-900/95 backdrop-blur border border-neonCyan/50 text-white px-4 py-3 rounded-2xl shadow-neon-cyan flex items-center gap-3 text-xs font-bold pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0";
+            el.innerHTML = `
+                <div class="w-6 h-6 rounded-full bg-neonCyan/20 text-neonCyan flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-check text-xs"></i>
+                </div>
+                <span>${msg}</span>
+            `;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        // --- 13. Initialize App ---
+        window.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            renderProducts();
+            renderCart();
+            renderWishlist();
+            updateCompareBadges();
+        });
+    </script>
+</body>
+</html>
